@@ -252,6 +252,7 @@ function VinePage() {
   }, [matched, selectedTypes]);
 
   const openWine = allWines.find((w) => w.id === openId) ?? null;
+  const totalBottles = useMemo(() => allWines.reduce((sum, w) => sum + w.quantity, 0), [allWines]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -261,6 +262,11 @@ function VinePage() {
           <h1 className="font-serif text-3xl tracking-tight">Vine</h1>
           {!selfServe && orderingEnabled && <p className="text-sm text-muted-foreground">Vælg en vin og tryk Bestil — bartenderen finder den frem.</p>}
           {selfServe && <p className="text-sm text-muted-foreground">Find din vin i køleskabet — tryk Drik for at registrere den.</p>}
+          {totalBottles > 0 && (
+            <p className="text-sm text-muted-foreground">
+              {totalBottles} {totalBottles === 1 ? "flaske" : "flasker"} i køleskabet fordelt på {allWines.length} {allWines.length === 1 ? "vin" : "vine"}
+            </p>
+          )}
 
           <Link
             to="/vinglas"
