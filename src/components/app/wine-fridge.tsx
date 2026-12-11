@@ -344,9 +344,9 @@ export function WineFridge({
             <p className="mb-2 text-xs font-semibold text-muted-foreground">Hylde {shelfNo}</p>
             <div className="space-y-4">
               <div>
-                <p className="mb-1.5 text-[11px] text-muted-foreground/70">Bagerst</p>
+                <p className="mb-1.5 text-[11px] text-muted-foreground/70">Forrest</p>
                 <DepthSection
-                  shelfNo={shelfNo} slots={shelf.slotsBagerst} depth={2}
+                  shelfNo={shelfNo} slots={shelf.slotsForrest} depth={1}
                   byPosition={byPosition} mode={mode}
                   selectedPositions={selectedPositions}
                   highlightWineId={highlightWineId} currentWineId={currentWineId}
@@ -354,9 +354,9 @@ export function WineFridge({
                 />
               </div>
               <div>
-                <p className="mb-1.5 text-[11px] text-muted-foreground/70">Forrest</p>
+                <p className="mb-1.5 text-[11px] text-muted-foreground/70">Bagerst</p>
                 <DepthSection
-                  shelfNo={shelfNo} slots={shelf.slotsForrest} depth={1}
+                  shelfNo={shelfNo} slots={shelf.slotsBagerst} depth={2}
                   byPosition={byPosition} mode={mode}
                   selectedPositions={selectedPositions}
                   highlightWineId={highlightWineId} currentWineId={currentWineId}
