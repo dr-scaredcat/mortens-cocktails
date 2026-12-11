@@ -134,6 +134,11 @@ export function AdminWinesFridge() {
             Tryk på en flaske i skabet for at flytte, bytte plads eller markere den som drukket.
             Tøm en hylde, vintype eller kategori for at rokere rundt — flaskerne forbliver på lager under "Uden plads".
           </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            I alt {allWines.reduce((n, w) => n + w.quantity, 0)} flasker på lager
+            ({allWines.reduce((n, w) => n + w.placements.length, 0)} i skabet,{" "}
+            {allWines.reduce((n, w) => n + (w.unplaced_count ?? 0), 0)} uden plads).
+          </p>
         </div>
         <WineFridgeManager wines={allWines} layout={serverLayout} />
       </Card>
